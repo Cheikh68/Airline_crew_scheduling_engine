@@ -1,8 +1,8 @@
 from entities import crew, duty, flight
 from entities.airport import Language
 from typing import List
+from config import MAX_DAYS_AWAY_FROM_BASE
 
-MAX_DAYS_AWAY_FROM_BASE = 4
 flight_crew_A320 = []
 flight_crew_B738 = []
 flight_crew_B77W = []
@@ -11,6 +11,7 @@ cabin_crew_english = []
 cabin_crew_french = []
 cabin_crew_japanese = []
 cabin_crew_german = []
+cabin_crew_list = []
 
 
 def crew_split(crew_list: List[crew.CrewMember]):
@@ -25,6 +26,7 @@ def crew_split(crew_list: List[crew.CrewMember]):
             if crew.PilotRating.A359 in crew_unit.ratings:
                 flight_crew_A359.append(crew_unit)
         else:
+            cabin_crew_list.append(crew_unit)
             if Language.ENGLISH in crew_unit.languages:
                 cabin_crew_english.append(crew_unit)
             if Language.FRENCH in crew_unit.languages:
@@ -128,7 +130,7 @@ def pick_cabin_crew(flight_to_fill: flight.Flight, crew_list: List[crew.CrewMemb
     return current_best_crew
 
 
-def fill_first_duty_flight(flight_to_fill: flight.Flight, crew_list: List[crew.CrewMember]):
+def fill_first_duty_flight(flight_to_fill: flight.Flight):
     while len(flight_to_fill.flight_crew_list) < 2:
         result = pick_flight_crew(flight_to_fill)
         if result is None:
@@ -136,7 +138,6 @@ def fill_first_duty_flight(flight_to_fill: flight.Flight, crew_list: List[crew.C
             break
         else:
             result.assign_flight(flight_to_fill)
-            print(f"Assigning crew {result} ")
 
     match flight_to_fill.required_language:
         case Language.FRENCH:
@@ -161,7 +162,7 @@ def fill_first_duty_flight(flight_to_fill: flight.Flight, crew_list: List[crew.C
             result.assign_flight(flight_to_fill)
 
     while len(flight_to_fill.cabin_crew_list) < flight_to_fill.aircraft_type.required_cabin_crew:
-        result = pick_cabin_crew(flight_to_fill, crew_list)
+        result = pick_cabin_crew(flight_to_fill, cabin_crew_list)
         if result is None:
             print("First flight, failed to assign cabin crew")
             break
@@ -169,8 +170,7 @@ def fill_first_duty_flight(flight_to_fill: flight.Flight, crew_list: List[crew.C
             result.assign_flight(flight_to_fill)
 
 
-def fill_subsequent_duty_flights(flights_to_fill: List[flight.Flight], previous_flight: flight.Flight,
-                                 crew_list: List[crew.CrewMember]):
+def fill_subsequent_duty_flights(flights_to_fill: List[flight.Flight], previous_flight: flight.Flight):
     for subsequent_flight in flights_to_fill:
         # Flight crew
         for flight_crew in previous_flight.flight_crew_list:
@@ -229,7 +229,7 @@ def fill_subsequent_duty_flights(flights_to_fill: List[flight.Flight], previous_
         # If case 1, we need to fill the remaining empty spots
         if subsequent_flight.aircraft_type.required_cabin_crew > len(subsequent_flight.cabin_crew_list):
             while subsequent_flight.aircraft_type.required_cabin_crew > len(subsequent_flight.cabin_crew_list):
-                result = pick_cabin_crew(subsequent_flight, crew_list)
+                result = pick_cabin_crew(subsequent_flight, cabin_crew_list)
                 if result is None:
                     print("Subsequent flight, failed to assign cabin crew")
                     break
@@ -249,10 +249,10 @@ def crew_assignment(crew_list: List[crew.CrewMember], optimized_duties: List[dut
         # First flight in duty
         first_flight = duty_unit.flight_list[0]
         previous_flight = first_flight
-        fill_first_duty_flight(first_flight, crew_list)
+        fill_first_duty_flight(first_flight)
 
         # Other flights in duty
-        fill_subsequent_duty_flights(duty_unit.flight_list[1:], previous_flight, crew_list)
+        fill_subsequent_duty_flights(duty_unit.flight_list[1:], previous_flight)
 
         for flight_unit in duty_unit.flight_list:
             print(f"Flight {flight_unit.flight_id}")

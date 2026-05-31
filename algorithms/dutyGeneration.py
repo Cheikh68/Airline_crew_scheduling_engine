@@ -1,11 +1,7 @@
 from collections import defaultdict
-from datetime import timedelta
 from entities.duty import Duty
 from entities.flight import Flight
-
-MAX_DUTY_TIME = timedelta(hours=14)
-MAX_CONNECTION = timedelta(hours=3)
-MAX_LEGS = 6
+from config import MAX_DUTY_TIME, MAX_CONNECTION, MAX_LEGS
 
 
 def graph_builder(flight_list: list[Flight]) -> dict[Flight, list[Flight]]:

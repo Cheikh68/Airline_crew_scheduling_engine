@@ -1,7 +1,8 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from entities.aircraft import AircraftType
-from entities.airport import Airport, Language
+from entities.airport import Airport
+from entities.enums import Language
 
 
 @dataclass

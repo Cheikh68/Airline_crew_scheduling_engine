@@ -1,7 +1,8 @@
 from datetime import datetime, timedelta, UTC
 from zoneinfo import ZoneInfo
-from entities.airport import Airport, AirportCode, Language
-from entities.aircraft import AircraftType, PilotRating
+from entities.airport import Airport
+from entities.aircraft import AircraftType
+from entities.enums import AirportCode, Language, PilotRating
 from entities.crew import CrewMember
 from entities.flight import Flight
 

@@ -1,20 +1,8 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, UTC
-from enum import Enum
 from entities.airport import AirportCode, Language
-
-
-REQUIRED_REST_BETWEEN_DUTIES = timedelta(hours=3)
-MAX_DUTY_TIME = timedelta(hours=14)
-MAX_CONNECTION = timedelta(hours=3)
-MAX_LEGS = 6
-
-
-class PilotRating(Enum):
-    A320 = "A320"
-    B738 = "B738"
-    B77W = "B77W"
-    A359 = "A359"
+from entities.enums import PilotRating
+from config import REQUIRED_REST_BETWEEN_DUTIES, MAX_LEGS, MAX_CONNECTION, MAX_DUTY_TIME
 
 
 @dataclass
