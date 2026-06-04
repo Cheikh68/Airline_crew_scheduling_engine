@@ -268,28 +268,6 @@ Assign Cabin Crew
 Final Schedule
 ```
 
----
-
-## Example Output
-
-```text
-TRYING DUTY: ['AC201', 'AC202', 'AC203']
-
-Flight AC201
-Flight Crew: [3, 4]
-Cabin Crew: [103, 104, 110, 114]
-
-Flight AC202
-Flight Crew: [3, 4]
-Cabin Crew: [103, 104, 110, 114]
-
-Flight AC203
-Flight Crew: [3, 4]
-Cabin Crew: [103, 104, 110, 114]
-```
-
----
-
 ## Algorithms & Concepts Demonstrated
 
 This project showcases several important optimization and operations research concepts:
@@ -347,3 +325,143 @@ This project was developed to explore real-world airline scheduling problems and
 * Software Design in Python
 
 Although simplified compared to commercial airline crew management systems, the project demonstrates many of the core ideas used in real airline scheduling software.
+
+---
+
+## Example Output
+
+```text
+Flight list: ['AC101', 'AC102', 'AC201', 'AC202', 'AC203', 'AC301', 'AC302', 'AC401', 'AC402', 'AC403']
+Flight crew staff (IDs): [1, 2, 3, 4, 5, 6, 7, 8]
+Cabin crew staff (IDs): [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119] 
+
+Final flight schedule:
+Flight AC101: requires 2 flight crew and 4 cabin crew
+Flight crew: [1, 2]
+Cabin crew: [101, 102, 107, 109] 
+
+Flight AC102: requires 2 flight crew and 4 cabin crew
+Flight crew: [1, 2]
+Cabin crew: [101, 102, 107, 109] 
+
+Flight AC201: requires 2 flight crew and 4 cabin crew
+Flight crew: [3, 4]
+Cabin crew: [103, 104, 108, 112] 
+
+Flight AC202: requires 2 flight crew and 4 cabin crew
+Flight crew: [3, 4]
+Cabin crew: [103, 104, 108, 112] 
+
+Flight AC203: requires 2 flight crew and 4 cabin crew
+Flight crew: [3, 4]
+Cabin crew: [103, 104, 108, 112] 
+
+Flight AC301: requires 2 flight crew and 8 cabin crew
+Flight crew: [5, 6]
+Cabin crew: [117, 105, 106, 113, 114, 115, 118, 119] 
+
+Flight AC302: requires 2 flight crew and 8 cabin crew
+Flight crew: [5, 6]
+Cabin crew: [117, 105, 106, 113, 114, 115, 118, 119] 
+
+Flight AC401: requires 2 flight crew and 7 cabin crew
+Flight crew: [7, 8]
+Cabin crew: [101, 102, 107, 109, 110, 111, 116] 
+
+Flight AC402: requires 2 flight crew and 7 cabin crew
+Flight crew: [7, 8]
+Cabin crew: [101, 110, 111, 116, 102, 107, 109] 
+
+Flight AC403: requires 2 flight crew and 7 cabin crew
+Flight crew: [7, 8]
+Cabin crew: [101, 110, 111, 116, 102, 107, 109] 
+
+Crew schedules:
+Crew 1
+Duty 1: ['AC101', 'AC102']
+
+Crew 2
+Duty 1: ['AC101', 'AC102']
+
+Crew 3
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 4
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 5
+Duty 1: ['AC301', 'AC302']
+
+Crew 6
+Duty 1: ['AC301', 'AC302']
+
+Crew 7
+Duty 1: ['AC401', 'AC402', 'AC403']
+
+Crew 8
+Duty 1: ['AC401', 'AC402', 'AC403']
+
+Crew 101
+Duty 1: ['AC101', 'AC102']
+Duty 2: ['AC401', 'AC402', 'AC403']
+
+Crew 102
+Duty 1: ['AC101', 'AC102']
+Duty 2: ['AC401', 'AC402', 'AC403']
+
+Crew 103
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 104
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 105
+Duty 1: ['AC301', 'AC302']
+
+Crew 106
+Duty 1: ['AC301', 'AC302']
+
+Crew 107
+Duty 1: ['AC101', 'AC102']
+Duty 2: ['AC401', 'AC402', 'AC403']
+
+Crew 108
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 109
+Duty 1: ['AC101', 'AC102']
+Duty 2: ['AC401', 'AC402', 'AC403']
+
+Crew 110
+Duty 1: ['AC401', 'AC402', 'AC403']
+
+Crew 111
+Duty 1: ['AC401', 'AC402', 'AC403']
+
+Crew 112
+Duty 1: ['AC201', 'AC202', 'AC203']
+
+Crew 113
+Duty 1: ['AC301', 'AC302']
+
+Crew 114
+Duty 1: ['AC301', 'AC302']
+
+Crew 115
+Duty 1: ['AC301', 'AC302']
+
+Crew 116
+Duty 1: ['AC401', 'AC402', 'AC403']
+
+Crew 117
+Duty 1: ['AC301', 'AC302']
+
+Crew 118
+Duty 1: ['AC301', 'AC302']
+
+Crew 119
+Duty 1: ['AC301', 'AC302']
+```
+
+---
+
