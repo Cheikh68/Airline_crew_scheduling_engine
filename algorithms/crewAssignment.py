@@ -244,8 +244,6 @@ def crew_assignment(crew_list: List[crew.CrewMember], optimized_duties: List[dut
     crew_split(crew_list)
 
     for duty_unit in optimized_duties:
-        print(f"TRYING DUTY: {[f.flight_id for f in duty_unit.flight_list]}")
-
         # First flight in duty
         first_flight = duty_unit.flight_list[0]
         previous_flight = first_flight
@@ -254,9 +252,5 @@ def crew_assignment(crew_list: List[crew.CrewMember], optimized_duties: List[dut
         # Other flights in duty
         fill_subsequent_duty_flights(duty_unit.flight_list[1:], previous_flight)
 
-        for flight_unit in duty_unit.flight_list:
-            print(f"Flight {flight_unit.flight_id}")
-            print(f"Flight crew: {[f.crew_id for f in flight_unit.flight_crew_list]}")
-            print(f"Cabin crew: {[f.crew_id for f in flight_unit.cabin_crew_list]}")
-
-        print()
+    for crew_member in crew_list:
+        crew_member.assignments_done()

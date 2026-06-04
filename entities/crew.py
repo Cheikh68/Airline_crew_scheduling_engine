@@ -129,3 +129,6 @@ class CrewMember:
             self.consecutive_days_away = 0
         else:
             self.consecutive_days_away += 1
+
+    def assignments_done(self):
+        self.completed_duties.append(self.active_duty_flights)

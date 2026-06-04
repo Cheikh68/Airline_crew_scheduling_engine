@@ -161,87 +161,6 @@ def load_crew():
             ratings={PilotRating.A359}
         ),
 
-        # Extra mixed flexibility
-        CrewMember(
-            crew_id=9,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YYZ,
-            languages=None,
-            ratings={PilotRating.A320, PilotRating.B738}
-        ),
-
-        CrewMember(
-            crew_id=10,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YVR,
-            languages=None,
-            ratings={PilotRating.B738, PilotRating.A359}
-        ),
-
-        CrewMember(
-            crew_id=11,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YUL,
-            languages=None,
-            ratings={PilotRating.A320}
-        ),
-
-        CrewMember(
-            crew_id=12,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YUL,
-            languages=None,
-            ratings={PilotRating.A320}
-        ),
-
-        CrewMember(
-            crew_id=13,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YYZ,
-            languages=None,
-            ratings={PilotRating.B738}
-        ),
-
-        CrewMember(
-            crew_id=14,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YYZ,
-            languages=None,
-            ratings={PilotRating.B738}
-        ),
-
-        CrewMember(
-            crew_id=15,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YVR,
-            languages=None,
-            ratings={PilotRating.B77W}
-        ),
-
-        CrewMember(
-            crew_id=16,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YVR,
-            languages=None,
-            ratings={PilotRating.B77W}
-        ),
-
-        CrewMember(
-            crew_id=17,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YUL,
-            languages=None,
-            ratings={PilotRating.A359}
-        ),
-
-        CrewMember(
-            crew_id=18,
-            is_flight_crew=True,
-            base_airport_code=AirportCode.YUL,
-            languages=None,
-            ratings={PilotRating.A359}
-        ),
-
         # =====================
         # Cabin crew
         # =====================
@@ -297,16 +216,16 @@ def load_crew():
         CrewMember(
             crew_id=107,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YYC,
-            languages={Language.ENGLISH},
+            base_airport_code=AirportCode.YUL,
+            languages={Language.FRENCH, Language.GERMAN},
             ratings=None
         ),
 
         CrewMember(
             crew_id=108,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YEG,
-            languages={Language.ENGLISH},
+            base_airport_code=AirportCode.YYZ,
+            languages={Language.ENGLISH, Language.FRENCH},
             ratings=None
         ),
 
@@ -314,15 +233,15 @@ def load_crew():
             crew_id=109,
             is_flight_crew=False,
             base_airport_code=AirportCode.YUL,
-            languages={Language.FRENCH, Language.GERMAN},
+            languages={Language.FRENCH, Language.ENGLISH},
             ratings=None
         ),
 
         CrewMember(
             crew_id=110,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YYZ,
-            languages={Language.ENGLISH, Language.FRENCH},
+            base_airport_code=AirportCode.YUL,
+            languages={Language.FRENCH},
             ratings=None
         ),
 
@@ -330,22 +249,22 @@ def load_crew():
             crew_id=111,
             is_flight_crew=False,
             base_airport_code=AirportCode.YUL,
-            languages={Language.FRENCH, Language.ENGLISH},
+            languages={Language.ENGLISH},
             ratings=None
         ),
 
         CrewMember(
             crew_id=112,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YUL,
-            languages={Language.FRENCH},
+            base_airport_code=AirportCode.YYZ,
+            languages={Language.ENGLISH},
             ratings=None
         ),
 
         CrewMember(
             crew_id=113,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YUL,
+            base_airport_code=AirportCode.YVR,
             languages={Language.ENGLISH},
             ratings=None
         ),
@@ -353,7 +272,7 @@ def load_crew():
         CrewMember(
             crew_id=114,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YYZ,
+            base_airport_code=AirportCode.YVR,
             languages={Language.ENGLISH},
             ratings=None
         ),
@@ -361,16 +280,16 @@ def load_crew():
         CrewMember(
             crew_id=115,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YYZ,
-            languages={Language.ENGLISH},
+            base_airport_code=AirportCode.YVR,
+            languages={Language.ENGLISH, Language.JAPANESE},
             ratings=None
         ),
 
         CrewMember(
             crew_id=116,
             is_flight_crew=False,
-            base_airport_code=AirportCode.YVR,
-            languages={Language.ENGLISH},
+            base_airport_code=AirportCode.YUL,
+            languages={Language.FRENCH},
             ratings=None
         ),
 
@@ -378,7 +297,7 @@ def load_crew():
             crew_id=117,
             is_flight_crew=False,
             base_airport_code=AirportCode.YVR,
-            languages={Language.ENGLISH},
+            languages={Language.FRENCH, Language.ENGLISH},
             ratings=None
         ),
 
@@ -386,84 +305,12 @@ def load_crew():
             crew_id=118,
             is_flight_crew=False,
             base_airport_code=AirportCode.YVR,
-            languages={Language.ENGLISH, Language.JAPANESE},
+            languages={Language.FRENCH, Language.ENGLISH},
             ratings=None
         ),
 
         CrewMember(
             crew_id=119,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YYC,
-            languages={Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=120,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YYC,
-            languages={Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=121,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YEG,
-            languages={Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=122,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YEG,
-            languages={Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=123,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YUL,
-            languages={Language.FRENCH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=124,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YUL,
-            languages={Language.FRENCH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=125,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YYZ,
-            languages={Language.ENGLISH, Language.FRENCH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=126,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YVR,
-            languages={Language.FRENCH, Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=127,
-            is_flight_crew=False,
-            base_airport_code=AirportCode.YVR,
-            languages={Language.FRENCH, Language.ENGLISH},
-            ratings=None
-        ),
-
-        CrewMember(
-            crew_id=128,
             is_flight_crew=False,
             base_airport_code=AirportCode.YVR,
             languages={Language.FRENCH, Language.ENGLISH},
