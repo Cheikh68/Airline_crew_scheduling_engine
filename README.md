@@ -1,0 +1,349 @@
+# Airline Crew Scheduling & Duty Optimization
+
+A Python project that models airline flight operations, generates legal crew duties, optimizes duty coverage, and assigns crews to flights while respecting operational constraints.
+
+---
+
+## Overview
+
+This project simulates a simplified airline crew scheduling system inspired by real-world airline operations.
+
+Given a set of flights, airports, aircraft types, and crew members, the system:
+
+1. Builds a flight connection graph
+2. Generates all feasible duties
+3. Selects an optimized set of duties covering every flight
+4. Assigns flight crews and cabin crews to the selected duties
+5. Enforces operational constraints such as duty limits, connections, qualifications, language requirements, and crew availability
+
+The goal is to minimize the number of duties required while ensuring every flight is covered by qualified crew members.
+
+---
+
+## Features
+
+### Flight Graph Generation
+
+Flights are represented as nodes in a directed graph.
+
+A connection is created when:
+
+* The arrival airport of one flight matches the departure airport of another
+* Connection time is within operational limits
+* The resulting sequence remains duty-feasible
+
+This graph forms the foundation for duty generation.
+
+---
+
+### Duty Generation
+
+The system generates all legal duties using graph traversal.
+
+A duty represents a sequence of flights that can be operated by the same crew.
+
+Constraints include:
+
+* Maximum number of flight legs
+* Maximum connection time
+* Maximum duty duration
+
+Example:
+
+AC101 → AC102
+
+or
+
+AC201 → AC202 → AC203
+
+---
+
+### Duty Optimization
+
+Once all feasible duties are generated, the project solves a set-cover style optimization problem.
+
+The objective is:
+
+* Cover every flight
+* Use as few duties as possible
+
+Implemented approaches:
+
+#### Greedy Set Cover
+
+Repeatedly selects the duty covering the largest number of uncovered flights.
+
+Advantages:
+
+* Fast
+* Simple
+* Produces good solutions
+
+#### Greedy + Backtracking
+
+An enhanced approach that:
+
+* Starts from a greedy solution
+* Explores alternatives
+* Attempts to reduce total duty count
+
+This demonstrates how exact search techniques can improve heuristic solutions.
+
+---
+
+### Crew Assignment
+
+After duties are selected, crews are assigned.
+
+The assignment process supports:
+
+#### Flight Crew Assignment
+
+Pilots must:
+
+* Hold the required aircraft rating
+* Be located at the departure airport
+* Be available before departure
+* Respect duty limitations
+
+Supported aircraft ratings:
+
+* A320
+* B738
+* B77W
+* A359
+
+---
+
+#### Cabin Crew Assignment
+
+Cabin crew must:
+
+* Be available
+* Be positioned at the correct airport
+* Meet language requirements
+
+Language support:
+
+* English
+* French
+* German
+* Japanese
+
+---
+
+### Cost-Based Crew Selection
+
+When multiple legal crew members are available, a cost function determines the preferred assignment.
+
+Factors include:
+
+* Existing active duties
+* Total duty hours
+* Days away from base
+* Returning crew toward home base
+
+This helps create more realistic crew utilization patterns.
+
+---
+
+## Project Structure
+
+```text
+crew_scheduler/
+│
+├── main.py
+│
+├── config.py
+│
+├── data/
+|   ├── _init_.py
+│   └── data_loader.py
+│
+├── entities/
+|   ├── _init_.py
+│   ├── enums.py
+│   ├── airport.py
+│   ├── aircraft.py
+│   ├── flight.py
+│   ├── crew.py
+│   └── duty.py
+│
+├── algorithms/
+│   ├── duty_generation.py
+│   ├── duty_optimization.py
+│   └── crew_assignment.py
+```
+
+---
+
+## Core Data Models
+
+### Airport
+
+Represents:
+
+* Airport code
+* Time zone
+* Local language
+
+### Aircraft Type
+
+Represents:
+
+* Aircraft code
+* Seat capacity
+* Pilot rating requirements
+* Turnaround time
+
+### Flight
+
+Represents:
+
+* Flight number
+* Origin airport
+* Destination airport
+* Departure time
+* Arrival time
+* Assigned crew
+
+### Crew Member
+
+Represents:
+
+* Crew ID
+* Base airport
+* Qualifications
+* Current location
+* Duty history
+* Availability
+
+### Duty
+
+Represents a legal sequence of flights that can be operated by the same crew.
+
+---
+
+## Operational Constraints
+
+The scheduler enforces:
+
+### Duty Constraints
+
+* Maximum duty time
+* Maximum connection time
+* Maximum number of legs
+
+### Crew Constraints
+
+* Aircraft qualification requirements
+* Airport positioning requirements
+* Minimum rest periods
+* Availability windows
+* Maximum days away from base
+
+### Language Constraints
+
+Flights may require cabin crew members who speak a specific language.
+
+The assignment algorithm guarantees that at least one cabin crew member satisfies the flight's language requirement.
+
+---
+
+## Example Workflow
+
+```text
+Load Flights
+      ↓
+Build Flight Graph
+      ↓
+Generate Feasible Duties
+      ↓
+Optimize Duty Coverage
+      ↓
+Assign Flight Crew
+      ↓
+Assign Cabin Crew
+      ↓
+Final Schedule
+```
+
+---
+
+## Example Output
+
+```text
+TRYING DUTY: ['AC201', 'AC202', 'AC203']
+
+Flight AC201
+Flight Crew: [3, 4]
+Cabin Crew: [103, 104, 110, 114]
+
+Flight AC202
+Flight Crew: [3, 4]
+Cabin Crew: [103, 104, 110, 114]
+
+Flight AC203
+Flight Crew: [3, 4]
+Cabin Crew: [103, 104, 110, 114]
+```
+
+---
+
+## Algorithms & Concepts Demonstrated
+
+This project showcases several important optimization and operations research concepts:
+
+* Graph Theory
+* Directed Graph Traversal
+* Duty Construction
+* Greedy Optimization
+* Set Cover Approximation
+* Backtracking Search
+* Constraint Satisfaction
+* Resource Allocation
+* Scheduling
+* Cost-Based Decision Making
+
+---
+
+## Future Improvements
+
+Potential extensions include:
+
+* Deadheading crews
+* Reserve crew pools
+* Multi-day duties
+* International operations
+* Pairing optimization
+* Integer Programming formulations
+* Column Generation
+* Network Flow models
+* Crew recovery after disruptions
+* Fatigue modeling
+* GUI visualization of schedules
+
+---
+
+## Technologies
+
+* Python 3
+* Dataclasses
+* Enums
+* Graph-based algorithms
+* Greedy optimization
+* Backtracking search
+
+---
+
+## Educational Purpose
+
+This project was developed to explore real-world airline scheduling problems and gain experience with:
+
+* Operations Research
+* Scheduling Algorithms
+* Optimization Techniques
+* Constraint-Based Planning
+* Software Design in Python
+
+Although simplified compared to commercial airline crew management systems, the project demonstrates many of the core ideas used in real airline scheduling software.
