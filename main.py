@@ -21,7 +21,8 @@ if __name__ == '__main__':
 
     print("Final flight schedule:")
     for flight in flights:
-        print(f"Flight {flight.flight_id}: requires 2 flight crew and {flight.aircraft_type.required_cabin_crew} cabin crew")
+        print(f"Flight {flight.flight_id}: requires 2 flight crew and "
+              f"{flight.aircraft_type.required_cabin_crew} cabin crew")
         print(f"Flight crew: {[fc.crew_id for fc in flight.flight_crew_list]}")
         print(f"Cabin crew: {[cc.crew_id for cc in flight.cabin_crew_list]} \n")
 
