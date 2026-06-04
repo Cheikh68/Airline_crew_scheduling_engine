@@ -11,12 +11,20 @@ This project simulates a simplified airline crew scheduling system inspired by r
 Given a set of flights, airports, aircraft types, and crew members, the system:
 
 1. Builds a flight connection graph
-2. Generates all feasible duties
-3. Selects an optimized set of duties covering every flight
-4. Assigns flight crews and cabin crews to the selected duties
-5. Enforces operational constraints such as duty limits, connections, qualifications, language requirements, and crew availability
+2. Generates all feasible flight sequences
+3. Selects an optimized set of sequences covering every flight
+4. Uses those sequences as assignment guides
+5. Assigns flight crews and cabin crews while respecting operational constraints
+6. Produces the actual crew duties that emerge from the assignment process
 
-The goal is to minimize the number of duties required while ensuring every flight is covered by qualified crew members.
+A key distinction is that the generated and optimized duties are **not final crew duties**.
+
+Instead, they represent legal flight sequences that can be used to cover the flight schedule. During crew assignment, actual crew schedules are constructed dynamically based on qualifications, availability, positioning, language requirements, and duty legality.
+
+This mirrors a common separation found in large scheduling problems:
+
+* Coverage planning determines how flights can be grouped.
+* Resource assignment determines which specific crews operate them.
 
 ---
 
@@ -38,9 +46,11 @@ This graph forms the foundation for duty generation.
 
 ### Duty Generation
 
-The system generates all legal duties using graph traversal.
+The system generates all legal flight sequences using graph traversal.
 
-A duty represents a sequence of flights that can be operated by the same crew.
+These generated duties should be viewed as **candidate coverage duties**, not finalized crew schedules.
+
+A generated duty represents a coherent sequence of connected flights that could potentially be operated by a single crew under the duty legality rules.
 
 Constraints include:
 
@@ -48,24 +58,37 @@ Constraints include:
 * Maximum connection time
 * Maximum duty duration
 
-Example:
+Examples:
 
+```text
 AC101 → AC102
+```
 
-or
-
+```text
 AC201 → AC202 → AC203
+```
+
+These sequences serve two purposes:
+
+1. They identify legal flight connections.
+2. They provide building blocks for the optimization stage.
+
+At this stage, no specific crew members have been assigned.
 
 ---
 
 ### Duty Optimization
 
-Once all feasible duties are generated, the project solves a set-cover style optimization problem.
+After generating all feasible flight sequences, the system selects a subset that covers every flight.
 
 The objective is:
 
 * Cover every flight
-* Use as few duties as possible
+* Use as few generated duties as possible
+
+It is important to note that these optimized duties are still coverage constructs, not actual crew schedules.
+
+They represent efficient flight groupings that will later guide crew assignment.
 
 Implemented approaches:
 
@@ -93,7 +116,7 @@ This demonstrates how exact search techniques can improve heuristic solutions.
 
 ### Crew Assignment
 
-After duties are selected, crews are assigned.
+After flight sequences are selected, crews are assigned.
 
 The assignment process supports:
 
@@ -257,13 +280,17 @@ Load Flights
       ↓
 Build Flight Graph
       ↓
-Generate Feasible Duties
+Generate Candidate Duties
       ↓
-Optimize Duty Coverage
+Optimize Flight Coverage
+      ↓
+Select Coverage Duties
       ↓
 Assign Flight Crew
       ↓
 Assign Cabin Crew
+      ↓
+Construct Actual Crew Duties
       ↓
 Final Schedule
 ```
